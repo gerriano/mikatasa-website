@@ -1,0 +1,28 @@
+---
+import { company } from "../data/site";
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <img src="/brand/mikatasa-horizontal.svg" alt="Mikatasa" width="240" height="24" loading="lazy" />
+      <p>{company.legalName}<br />{company.address.street}, {company.address.city} {company.address.postal}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="#merek">Merek</a></li>
+        <li><a href="#industri">Industri</a></li>
+        <li><a href="#manufaktur">Manufaktur</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__notice">
+      Lowongan resmi hanya diumumkan lewat kanal resmi perusahaan. Kami tidak pernah meminta biaya apa pun dari pelamar.
+      Konfirmasi panggilan tes atau wawancara di <span class="num">031 843 8427</span>.
+    </p>
+  </div>
+  <div class="container site-footer__legal">
+    <p>&copy; {year} {company.legalName}</p>
+  </div>
+</footer>
