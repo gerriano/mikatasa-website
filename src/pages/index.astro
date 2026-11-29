@@ -1,0 +1,223 @@
+---
+import Base from "../layouts/Base.astro";
+import { company, brands, milestones, news, industries, productCount, formatDate } from "../data/site";
+
+const rajawali = brands[0];
+const otherBrands = brands.slice(1);
+---
+<Base
+  title="Mikatasa | Produsen lem industri Indonesia sejak 1980"
+  description="PT Mikatasa Agung memproduksi lem untuk industri furnitur, sepatu, otomotif, dan konstruksi sejak 1980. Produsen Lem Rajawali, RCA, Tora, Rajaplas, Neo Super, dan Hibon."
+>
+  <!-- Story: a sticky stage beside chapters that scroll past it (sticky diptych). -->
+  <section class="story" id="top" aria-labelledby="hero-title">
+    <div class="container story__grid">
+      <div class="story__chapters">
+        <div class="chapter chapter--hero" data-chapter="0">
+          <h1 id="hero-title">Perekat industri Indonesia sejak 1980.</h1>
+          <p class="lead">Kami membuat lem untuk pabrik, proyek bangunan, dan rumah di seluruh Indonesia.</p>
+          <div class="actions">
+            <a class="btn" href="#kontak">Hubungi tim industri</a>
+            <a class="btn btn--line" href="#industri">Cari lem untuk industri Anda</a>
+          </div>
+        </div>
+
+        <div class="chapter" data-chapter="1">
+          <h2>Diproduksi di pabrik sendiri sejak 1982.</h2>
+          <p class="lead">Produksi berjalan di bawah sistem manajemen mutu bersertifikat {company.certification}.</p>
+          <figure class="measure ticks">
+            <p class="measure__value num">600<span class="u">%</span></p>
+            <figcaption>Kenaikan kapasitas adhesive sejak pabrik Tangerang beroperasi pada 2013, dibanding volume 1990-an.</figcaption>
+          </figure>
+        </div>
+
+        <div class="chapter" data-chapter="2">
+          <h2>Tersedia di lebih dari 15.000 outlet.</h2>
+          <p class="lead">Jaringan kami menjangkau toko bangunan dan pabrik di seluruh Indonesia, juga pasar Afrika dan Asia.</p>
+          <dl class="sites">
+            <div><dt>Kantor pusat</dt><dd>Surabaya</dd></div>
+            <div><dt>Pabrik adhesive</dt><dd>Tangerang</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="story__stage">
+        <div class="stage ticks" data-stage>
+          <img class="stage__fallback" src="/brand/mikatasa-symbol.svg" alt="" width="142" height="67" />
+          <canvas class="stage__canvas" aria-hidden="true"></canvas>
+          <p class="callout" data-site="surabaya" hidden><span>Surabaya</span></p>
+          <p class="callout callout--left" data-site="tangerang" hidden><span>Tangerang</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands" id="merek" aria-labelledby="brands-title">
+    <div class="container">
+      <h2 id="brands-title">Enam merek perekat dari satu pabrikan.</h2>
+      <div class="brands__grid">
+        <article class="brand-feature">
+          <div class="brand-feature__media" aria-hidden="true">
+            <img src="/images/products/merah-800.webp" alt="" width="800" height="863" loading="lazy" />
+            <img src="/images/products/ultimate-800.webp" alt="" width="800" height="863" loading="lazy" />
+            <img src="/images/products/sealant-800.webp" alt="" width="800" height="863" loading="lazy" />
+          </div>
+          <div class="brand-feature__body">
+            <h3>{rajawali.name}</h3>
+            <p>{rajawali.summary}</p>
+            <p class="brand-feature__count"><span class="num">{productCount}</span> produk di katalog 2026.</p>
+            <a class="btn btn--line" href={rajawali.href} target="_blank" rel="noopener">Kunjungi situs Lem Rajawali</a>
+          </div>
+        </article>
+        <ul class="ledger" role="list">
+          {otherBrands.map((b) => (
+            <li class="ledger__row">
+              <h3>{b.name}</h3>
+              <p>{b.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="industries" id="industri" aria-labelledby="industries-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="industries-title">Pilih industri, lihat lem yang cocok.</h2>
+        <p>Rating kecocokan diambil dari katalog Lem Rajawali 2026.</p>
+      </div>
+      <div class="switcher">
+        <fieldset class="switcher__tabs">
+          <legend class="visually-hidden">Industri</legend>
+          {industries.map((ind, i) => (
+            <label class="switcher__tab">
+              <input type="radio" name="industry" value={ind.id} id={`ind-${ind.id}`} checked={i === 0} />
+              <span>{ind.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        {industries.map((ind) => (
+          <div class="switcher__panel" data-panel={ind.id}>
+            <ul class="product-grid" role="list">
+              {ind.products.map((p) => (
+                <li class="product">
+                  <img src={p.img} alt={`Kemasan ${p.name}`} width="800" height="863" loading="lazy" />
+                  <div class="product__body">
+                    <h3>{p.name}</h3>
+                    <p class="product__tech">{p.tech}</p>
+                    <p class:list={["product__fit", { "product__fit--top": p.rating >= 4 }]}>{p.fit}</p>
+                    {(p.open || p.heat) && (
+                      <dl class="product__spec">
+                        {p.open && <div><dt>Waktu tempel</dt><dd>{p.open}</dd></div>}
+                        {p.heat && <div><dt>Tahan panas</dt><dd>{p.heat}</dd></div>}
+                      </dl>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="plant" id="manufaktur" aria-labelledby="plant-title">
+    <div class="container plant__grid">
+      <div class="plant__intro">
+        <h2 id="plant-title">Empat puluh enam tahun membangun kapasitas.</h2>
+        <p>Dari lem chloroprene rubber pada 1980 hingga lini solvent-based dan water-based hari ini.</p>
+        <p class="cert ticks"><span class="cert__name">{company.certification}</span><span>Sistem manajemen mutu bersertifikat</span></p>
+      </div>
+      <figure class="plant__photo plant__photo--wide">
+        <img src="/images/photos/pabrik-reaktor-1600.webp" srcset="/images/photos/pabrik-reaktor-960.webp 960w, /images/photos/pabrik-reaktor-1600.webp 1600w" sizes="(min-width: 60rem) 58vw, 100vw" alt="Operator memeriksa reaktor di area produksi Mikatasa" width="1600" height="836" loading="lazy" />
+      </figure>
+      <figure class="plant__photo">
+        <img src="/images/photos/tim-reaktor-960.webp" alt="Tim produksi berdiskusi di depan tangki reaktor" width="960" height="539" loading="lazy" />
+      </figure>
+      <figure class="plant__photo">
+        <img src="/images/photos/tim-pengemasan-960.webp" alt="Tim pengemasan di lantai produksi" width="960" height="539" loading="lazy" />
+      </figure>
+      <figure class="plant__photo plant__photo--low">
+        <img src="/images/photos/pabrik-bahan-baku-960.webp" alt="Pekerja memindahkan palet bahan baku chloroprene di pabrik" width="960" height="539" loading="lazy" />
+      </figure>
+      <div class="plant__log">
+        <h3>Tonggak</h3>
+        <table class="log">
+          <caption class="visually-hidden">Tonggak perjalanan PT Mikatasa Agung</caption>
+          <tbody>
+            {milestones.map((m) => (
+              <tr><th scope="row" class="num">{m.year}</th><td>{m.text}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" id="berita" aria-labelledby="news-title">
+    <div class="container news__grid">
+      <h2 id="news-title">Berita</h2>
+      <ul class="news__list" role="list">
+        {news.map((n) => (
+          <li>
+            <a href={n.href} target="_blank" rel="noopener">
+              <time datetime={n.date ?? "2026"}>{formatDate(n.date)}</time>
+              <span class="news__title">{n.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak" aria-labelledby="contact-title">
+    <div class="container contact__grid">
+      <div class="contact__intro">
+        <h2 id="contact-title">Bicarakan kebutuhan perekat Anda.</h2>
+        <p>Tim kami melayani pertanyaan produk, kebutuhan pabrik, dan kemitraan distributor.</p>
+        <dl class="contact__details">
+          <div><dt>Kantor pusat</dt><dd>{company.address.street}<br />{company.address.city} {company.address.postal}</dd></div>
+          <div><dt>Telepon</dt><dd class="num">{company.phones.map((p) => <span>{p}</span>)}</dd></div>
+          <div><dt>Email</dt><dd>{company.email}</dd></div>
+        </dl>
+      </div>
+      <form class="form" data-contact data-email={company.email} data-phone={company.phones[0]} novalidate>
+        <div class="field">
+          <label for="f-name">Nama</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-company">Perusahaan</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="f-topic">Kebutuhan</label>
+          <select id="f-topic" name="topic">
+            <option>Kebutuhan pabrik atau proyek</option>
+            <option>Menjadi distributor</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field field--wide">
+          <label for="f-message">Pesan</label>
+          <textarea id="f-message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="form__foot">
+          <button class="btn" type="submit">Kirim pertanyaan</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/story";
+    import "../scripts/contact";
+  </script>
+</Base>

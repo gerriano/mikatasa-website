@@ -1,0 +1,28 @@
+---
+const links = [
+  { href: "#merek", label: "Merek" },
+  { href: "#industri", label: "Industri" },
+  { href: "#manufaktur", label: "Manufaktur" },
+  { href: "#berita", label: "Berita" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href="#top" aria-label="Mikatasa, ke awal halaman">
+      <img src="/brand/mikatasa-horizontal.svg" alt="Mikatasa" width="200" height="20" />
+    </a>
+    <nav class="site-nav" aria-label="Utama">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--small site-header__action" href="#kontak">Hubungi kami</a>
+    <details class="site-menu">
+      <summary aria-label="Buka menu">Menu</summary>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </details>
+  </div>
+</header>

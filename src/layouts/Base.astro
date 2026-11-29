@@ -1,0 +1,65 @@
+---
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { company, brands } from "../data/site";
+
+interface Props { title: string; description: string; lang?: "id" | "en" }
+const { title, description, lang = "id" } = Astro.props;
+
+// Only an explicit production build may be indexed; staging and previews stay out of search.
+const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/images/photos/pabrik-reaktor-1600.webp", Astro.site).href;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.legalName,
+  alternateName: company.name,
+  url: Astro.site?.href,
+  logo: new URL("/brand/mikatasa-stacked.svg", Astro.site).href,
+  foundingDate: String(company.founded),
+  email: company.email,
+  telephone: company.phones[0],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.address.street,
+    addressLocality: company.address.city,
+    postalCode: company.address.postal,
+    addressCountry: "ID",
+  },
+  brand: brands.map((b) => ({ "@type": "Brand", name: b.name })),
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#11161b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={company.legalName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/brand/mikatasa-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Langsung ke konten</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
